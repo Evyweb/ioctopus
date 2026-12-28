@@ -83,10 +83,8 @@ export function createModule<TRegistry = DefaultRegistry>(): Module | TypedModul
                     return new AnyClass(...resolvedDeps);
                 }
 
-                if (isDependencyObject(dependencies)) {
-                    const resolvedDeps = resolveDependenciesObject(dependencies, resolve);
-                    return new AnyClass({...resolvedDeps});
-                }
+                const resolvedDeps = resolveDependenciesObject(dependencies, resolve);
+                return new AnyClass({...resolvedDeps});
             };
 
             bindings.set(key, {factory, scope});
